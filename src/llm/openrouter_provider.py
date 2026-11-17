@@ -26,7 +26,7 @@ class OpenRouterProvider(LLMProvider):
     ) -> str:
 
         response = self.client.chat.completions.create(
-            model=OPENROUTER_MODELL,
+            model=OPENROUTER_MODEL,
             messages=[
                 {
                     "role": "system",
@@ -41,4 +41,9 @@ class OpenRouterProvider(LLMProvider):
             max_tokens=MAX_TOKENS
         )
 
-        return response.choices[0].message.content
+        content = response.choices[0].message.content
+
+        if content is None:
+            return ""
+
+        return content

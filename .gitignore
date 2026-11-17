@@ -6,4 +6,5 @@ src/.mypy_cache/
 src/.mypy_cache/
 .vscode/
 .continue/
+mypy.ini
 *.bak

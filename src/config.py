@@ -4,26 +4,27 @@ from dotenv import load_dotenv
 
 load_dotenv()
 
-MODEL_PROVIDER = os.getenv("MODEL_PROVIDER", "local")
+MODEL_PROVIDER: str = os.getenv("MODEL_PROVIDER", "local")
 
-LOCAL_BASE_URL = os.getenv("LOCAL_BASE_URL")
+LOCAL_BASE_URL: str = os.environ["LOCAL_BASE_URL"]
+LOCAL_MODEL: str = os.environ["LOCAL_MODEL"]
 
-LOCAL_MODEL = os.getenv("LOCAL_MODEL")
+WORKSPACE_ID: str = os.environ["WORKSPACE_ID"]
 
-WORKSPACE_ID = os.getenv("WORKSPACE_ID")
-
-TEMPERATURE = float(
-    os.getenv("TEMPERATURE", 0.2)
+TEMPERATURE: float = float(
+    os.getenv("TEMPERATURE", "0.2")
 )
 
-MAX_TOKENS = int(
-    os.getenv("MAX_TOKENS", 300)
+MAX_TOKENS: int = int(
+    os.getenv("MAX_TOKENS", "300")
 )
 
-OPENROUTER_API_KEY = os.getenv(
-    "OPENROUTER_API_KEY"
+OPENROUTER_API_KEY: str = os.getenv(
+    "OPENROUTER_API_KEY",
+    ""
 )
 
-OPENROUTER_MODEL = os.getenv(
-    "OPENROUTER_MODEL"
+OPENROUTER_MODEL: str = os.getenv(
+    "OPENROUTER_MODEL",
+    "openai/gpt-5"
 )

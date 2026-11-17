@@ -39,4 +39,9 @@ class LocalProvider(LLMProvider):
             max_tokens=MAX_TOKENS
         )
 
-        return response.choices[0].message.content
+        content = response.choices[0].message.content
+
+        if content is None:
+            return ""
+
+        return content

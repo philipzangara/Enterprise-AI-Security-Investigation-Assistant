@@ -1,7 +1,8 @@
 from datetime import timedelta
 
 from azure.identity import DefaultAzureCredential
-from azure.monitor.query import LogsQueryClient
+from azure.monitor.query import LogsQueryClient, LogsQueryResult
+
 
 
 def run_kql_query(
@@ -22,6 +23,9 @@ def run_kql_query(
         query=query,
         timespan=timedelta(days=days)
     )
+
+    if not isinstance(response, LogsQueryResult):
+        return []
 
     results = []
 
