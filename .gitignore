@@ -1,0 +1,9 @@
+src/__pycache__/
+src/.mypy_cache/
+*.pyc
+.env
+.venv
+src/.mypy_cache/
+.vscode/
+.continue/
+*.bak
