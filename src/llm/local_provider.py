@@ -41,7 +41,4 @@ class LocalProvider(LLMProvider):
 
         content = response.choices[0].message.content
 
-        if content is None:
-            return ""
-
-        return content
+        return str(content or "")

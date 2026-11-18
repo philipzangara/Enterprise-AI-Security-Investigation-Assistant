@@ -1,4 +1,6 @@
 from openai import OpenAI
+from typing import cast
+
 
 from src.config import (
     OPENROUTER_API_KEY,
@@ -43,7 +45,5 @@ class OpenRouterProvider(LLMProvider):
 
         content = response.choices[0].message.content
 
-        if content is None:
-            return ""
-
-        return content
+        return str(content or "")
+        
