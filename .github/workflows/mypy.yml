@@ -24,4 +24,9 @@ jobs:
 
       - run: pip install mypy
 
+      - name: Show mypy version
+        run: |
+          mypy --version
+
       - run: mypy .
+
