@@ -20,11 +20,11 @@ for alert in normalized:
     prompt = f"""
     Analyze this security alert:
 
-    Alert Name: {alert['alert_name']}
-    Severity: {alert['severity']}
-    Status: {alert['status']}
-    Provider: {alert['provider']}
-    Description: {alert['description']}
+    Alert Name: {alert.alert_name}
+    Severity: {alert.severity}
+    Status: {alert.status}
+    Provider: {alert.provider}
+    Description: {alert.description}
 
     Provide:
     - Summary
@@ -38,7 +38,7 @@ for alert in normalized:
     )
 
     print("\n=== ALERT ===")
-    print(alert["alert_name"])
+    print(alert.alert_name)
     print("\n=== ANALYSIS ===")
     print(analysis)
 

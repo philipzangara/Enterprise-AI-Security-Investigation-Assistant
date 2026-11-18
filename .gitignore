@@ -8,3 +8,5 @@ src/.mypy_cache/
 .continue/
 mypy.ini
 *.bak
+NOTES.md
+NOTES.md
