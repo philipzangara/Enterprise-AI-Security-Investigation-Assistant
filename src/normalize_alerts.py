@@ -1,5 +1,6 @@
 from datetime import datetime
 from typing import Any
+import json
 from src.schemas.alert import Alert
 
 def normalize_alert(alert: dict[str, Any]) -> Alert:
@@ -20,6 +21,35 @@ def normalize_alert(alert: dict[str, Any]) -> Alert:
     hosts: list[str] = []
     ips: list[str] = []
     alert_link = str(alert.get("AlertLink", ""))  
+
+    if (alert.get("Techniques")):
+        raw_techniques = alert.get("Techniques")
+
+        if isinstance(raw_techniques, str):
+            techniques.extend(json.loads(raw_techniques))
+            print("Techniques", techniques)
+
+    entities: list[dict[str, object]] = []
+
+    raw_entities = alert.get("Entities")
+
+    if isinstance(raw_entities, str):
+        entities = json.loads(raw_entities)
+        for item in entities:
+            entity_type = str(
+                item.get("Type", "")
+            ).lower()
+
+            if entity_type == "host":
+                hosts.append(str(item["HostName"]))
+
+            elif entity_type == "ip":
+                ips.append(str(item["Address"]))  
+
+        print("Hosts:", hosts)
+        print("IPs:", ips)
+
+     
 
     return Alert(
         timestamp=alert_timestamp,

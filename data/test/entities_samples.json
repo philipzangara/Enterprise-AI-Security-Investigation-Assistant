@@ -1,0 +1,136 @@
+[
+    {
+        "name": "password_guessing",
+        "entities": [
+            {
+                "$id": "1",
+                "Type": "account",
+                "AccountName": "admin"
+            },
+            {
+                "$id": "2",
+                "Type": "account",
+                "AccountName": "root"
+            },
+            {
+                "$id": "3",
+                "Type": "host",
+                "HostName": "linux-target-1"
+            },
+            {
+                "$id": "4",
+                "Type": "ip",
+                "Address": "80.94.92.179"
+            }
+        ]
+    },
+    {
+        "name": "powershell_execution",
+        "entities": [
+            {
+                "$id": "1",
+                "Type": "host",
+                "HostName": "jamesmdlab"
+            },
+            {
+                "$id": "2",
+                "Type": "host",
+                "HostName": "jonslaughte-vm"
+            }
+        ]
+    },
+    {
+        "name": "multiple_ips",
+        "entities": [
+            {
+                "$id": "1",
+                "Type": "ip",
+                "Address": "117.250.18.123"
+            },
+            {
+                "$id": "2",
+                "Type": "ip",
+                "Address": "158.247.192.132"
+            }
+        ]
+    },
+    {
+        "name": "ipv6_entity",
+        "entities": [
+            {
+                "$id": "1",
+                "Type": "account",
+                "AccountName": "user01"
+            },
+            {
+                "$id": "2",
+                "Type": "host",
+                "HostName": "workstation-42"
+            },
+            {
+                "$id": "3",
+                "Type": "ip",
+                "Address": "2601:2c1:9600:6c72:1d5:f14d:84e3:bcac"
+            }
+        ]
+    },
+    {
+        "name": "account_only",
+        "entities": [
+            {
+                "$id": "1",
+                "Type": "account",
+                "AccountName": "svc-backup"
+            }
+        ]
+    },
+    {
+        "name": "host_only",
+        "entities": [
+            {
+                "$id": "1",
+                "Type": "host",
+                "HostName": "dc01"
+            }
+        ]
+    },
+    {
+        "name": "mixed_realistic",
+        "entities": [
+            {
+                "$id": "1",
+                "Type": "account",
+                "AccountName": "john.smith"
+            },
+            {
+                "$id": "2",
+                "Type": "account",
+                "AccountName": "svc-sql"
+            },
+            {
+                "$id": "3",
+                "Type": "host",
+                "HostName": "sql-prod-01"
+            },
+            {
+                "$id": "4",
+                "Type": "host",
+                "HostName": "jumpbox-01"
+            },
+            {
+                "$id": "5",
+                "Type": "ip",
+                "Address": "10.10.50.10"
+            },
+            {
+                "$id": "6",
+                "Type": "ip",
+                "Address": "185.220.101.45"
+            }
+        ]
+    },
+    {
+        "name": "empty_entities",
+        "entities": []
+    }
+]
