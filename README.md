@@ -1,4 +1,5 @@
 # Enterprise AI Security Investigation Assistant
+[![Mypy](https://github.com/philipzangara/Enterprise-AI-SOC-Assistant/actions/workflows/mypy.yml/badge.svg)](https://github.com/philipzangara/Enterprise-AI-SOC-Assistant/actions/workflows/mypy.yml)
 
 ## Overview
 
