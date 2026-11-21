@@ -33,8 +33,15 @@ def normalize_alert(alert: dict[str, Any]) -> Alert:
 
     raw_entities = alert.get("Entities")
 
-    if isinstance(raw_entities, str):
-        entities = json.loads(raw_entities)
+    if isinstance(raw_entities, str) and raw_entities.strip():
+
+        try:
+            entities = json.loads(raw_entities)
+        except json.JSONDecodeError:
+            print(
+                f"Invalid Entities JSON: "
+                f"{repr(raw_entities)}"
+            )
         for item in entities:
             entity_type = str(
                 item.get("Type", "")

@@ -7,9 +7,9 @@ from src.services.alert_service import (
     get_recent_security_alerts
 )
 
-from src.normalize_alerts import normalize_alerts
+from src.services.normalize_alerts import normalize_alerts
 
-from src.normalize_alerts import normalize_alert
+from src.services.normalize_alerts import normalize_alert
 
 test_alert = {
     "AlertName": "Test Alert",
