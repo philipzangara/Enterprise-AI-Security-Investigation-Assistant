@@ -1,8 +1,8 @@
 from dataclasses import dataclass
 
 @dataclass(slots=True)
-class Mitre:
+class Technique:
     id: str
     name: str
-    tactic: str
+    tactics: list[str]
     description: str

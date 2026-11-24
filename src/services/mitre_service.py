@@ -2,31 +2,38 @@ import json
 from pathlib import Path
 
 
+from src.schemas.technique import Technique
+
+
 class MitreService:
 
     def __init__(self) -> None:
 
-        path = Path(
-            "data/mitre/techniques.json"
-        )
-
         with open(
-            path,
+            "data/mitre/techniques.json",
             "r",
             encoding="utf-8"
         ) as f:
 
-            techniques = json.load(f)
+            raw = json.load(f)
 
-        self.techniques = {
-            t["id"]: t
-            for t in techniques
-        }
+        self.techniques = {}
+
+        for item in raw:
+
+            technique = Technique(
+                id=item["id"],
+                name=item["name"],
+                tactics=item["tactic"],
+                description=item["description"]
+            )
+
+            self.techniques[item["id"]] = technique
 
     def lookup(
         self,
         technique_id: str
-    ) -> dict | None:
+    ) -> Technique | None:
 
         return self.techniques.get(
             technique_id

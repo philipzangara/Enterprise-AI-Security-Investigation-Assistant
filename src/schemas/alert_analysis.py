@@ -1,0 +1,8 @@
+from pydantic import BaseModel
+
+class AlertAnalysis(BaseModel):
+    summary: str
+    evidence: list[str]
+    conclusions: list[str]
+    first_triage_action: str
+    unknowns: list[str]

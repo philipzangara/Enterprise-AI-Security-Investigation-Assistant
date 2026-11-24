@@ -58,9 +58,9 @@ def normalize_alert(alert: dict[str, Any]) -> Alert:
                     str(item.get("AccountName", ""))
                 ) 
 
-        print("Hosts:", hosts)
-        print("IPs:", ips)
-        print("Account Name:", accounts)
+        #print("Hosts:", hosts)
+        #print("IPs:", ips)
+        #print("Account Name:", accounts)
 
      
 
