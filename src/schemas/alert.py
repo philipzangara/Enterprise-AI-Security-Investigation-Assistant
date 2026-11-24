@@ -17,3 +17,5 @@ class Alert:
     ips: list[str]
 
     alert_link: str
+
+    accounts: list[str]

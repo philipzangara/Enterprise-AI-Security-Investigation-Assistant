@@ -30,6 +30,7 @@ def normalize_alert(alert: dict[str, Any]) -> Alert:
             print("Techniques", techniques)
 
     entities: list[dict[str, object]] = []
+    accounts: list[str] = []
 
     raw_entities = alert.get("Entities")
 
@@ -51,10 +52,15 @@ def normalize_alert(alert: dict[str, Any]) -> Alert:
                 hosts.append(str(item["HostName"]))
 
             elif entity_type == "ip":
-                ips.append(str(item["Address"]))  
+                ips.append(str(item["Address"])) 
+            elif entity_type == "account":
+                accounts.append(
+                    str(item.get("AccountName", ""))
+                ) 
 
         print("Hosts:", hosts)
         print("IPs:", ips)
+        print("Account Name:", accounts)
 
      
 
@@ -68,7 +74,8 @@ def normalize_alert(alert: dict[str, Any]) -> Alert:
         techniques=techniques,
         hosts=hosts,
         ips=ips,
-        alert_link=alert_link
+        alert_link=alert_link,
+        accounts=accounts
     )
 
 

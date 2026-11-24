@@ -21,11 +21,11 @@ test_alert = {
     "Entities": "[{\"Type\":\"host\",\"HostName\":\"linux-target-1\"},{\"Type\":\"ip\",\"Address\":\"80.94.92.179\"}]"
 }
 
-alert = normalize_alert(test_alert)
+#alert = normalize_alert(test_alert)
 
-print(alert)
+#print(alert)
 
-exit
+#exit
 
 
 provider = get_provider()
@@ -44,19 +44,59 @@ for alert in normalized:
     Provider: {alert.provider}
     Description: {alert.description}
 
+    MITRE Techniques:
+    {", ".join(alert.techniques)}
+
+    Accounts:
+    {", ".join(alert.accounts)}
+
+    Hosts:
+    {", ".join(alert.hosts)}
+
+    IPs:
+    {", ".join(alert.ips)}
+
     Provide:
-    - Summary
-    - Possible cause
-    - First triage action
+
+    1. Summary
+
+    2. Observed Evidence
+    Only use information present in the alert.
+
+    3. Conclusions
+
+    Only make conclusions directly supported
+    by the supplied alert data.
+
+    Do not infer the initial compromise
+    mechanism unless explicitly stated.
+
+    4. Recommended First Triage Action
+
+    5. Unknowns
+    Explicitly state what cannot be determined from the alert.
+
+    6. MIssing Information
     """
+
+    print("\n=== ALERT ===")
+    print(alert.alert_name)
+    print(alert.severity)
+    print(alert.status)
+    print(alert.provider)
+    print(alert.description)
+    print(alert.techniques)
+    print(alert.accounts)
+    print(alert.hosts)
+    print(alert.ips)
+
 
     analysis = provider.chat(
     system_prompt=SOC_ANALYST_SYSTEM_PROMPT,
         user_prompt=prompt
     )
 
-    print("\n=== ALERT ===")
-    print(alert.alert_name)
     print("\n=== ANALYSIS ===")
     print(analysis)
+
 
