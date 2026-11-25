@@ -27,7 +27,6 @@ def normalize_alert(alert: dict[str, Any]) -> Alert:
 
         if isinstance(raw_techniques, str):
             techniques.extend(json.loads(raw_techniques))
-            print("Techniques", techniques)
 
     entities: list[dict[str, object]] = []
     accounts: list[str] = []
@@ -56,13 +55,7 @@ def normalize_alert(alert: dict[str, Any]) -> Alert:
             elif entity_type == "account":
                 accounts.append(
                     str(item.get("AccountName", ""))
-                ) 
-
-        #print("Hosts:", hosts)
-        #print("IPs:", ips)
-        #print("Account Name:", accounts)
-
-     
+                )   
 
     return Alert(
         timestamp=alert_timestamp,

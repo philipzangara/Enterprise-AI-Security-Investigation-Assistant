@@ -1,3 +1,5 @@
+import argparse
+
 from src.config import WORKSPACE_ID
 from src.prompts import SOC_ANALYST_SYSTEM_PROMPT
 
@@ -11,6 +13,7 @@ from src.services.alert_service import (
 
 from src.services.normalize_alerts import normalize_alerts
 from src.services.mitre_service import MitreService
+from src.llm.openrouter_provider import OpenRouterProvider
 
 test_alert = {
     "AlertName": "Test Alert",
@@ -22,11 +25,23 @@ test_alert = {
     "Entities": "[{\"Type\":\"host\",\"HostName\":\"linux-target-1\"},{\"Type\":\"ip\",\"Address\":\"80.94.92.179\"}]"
 }
 
-mitre = MitreService()
-provider = get_provider()
+def parse_args() -> argparse.Namespace:
 
-alerts = get_recent_security_alerts(WORKSPACE_ID)
-normalized = normalize_alerts(alerts)
+    parser = argparse.ArgumentParser()
+
+    parser.add_argument(
+        "--openrouter",
+        action="store_true",
+        help="Use OpenRouter instead of local llama"
+    )
+
+    parser.add_argument(
+    "--model",
+    type=str,
+    default="anthropic/claude-sonnet-5.5"
+)
+
+    return parser.parse_args()
 
 def analyze_alert(
     alert: Alert,
@@ -119,7 +134,11 @@ Explicitly state what cannot be determined from the alert.
 
 def main() -> None:
 
-    provider = get_provider()
+    args = parse_args()
+    if args.openrouter:
+        provider = OpenRouterProvider(model=args.model)
+    else:
+        provider = get_provider()
 
     mitre = MitreService()
 

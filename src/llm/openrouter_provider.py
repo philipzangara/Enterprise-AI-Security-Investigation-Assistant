@@ -14,7 +14,9 @@ from src.llm.provider import LLMProvider
 
 class OpenRouterProvider(LLMProvider):
 
-    def __init__(self):
+    def __init__(self, model: str = OPENROUTER_MODEL):
+
+        self.model = model
 
         self.client = OpenAI(
             base_url="https://openrouter.ai/api/v1",
@@ -28,7 +30,7 @@ class OpenRouterProvider(LLMProvider):
     ) -> str:
 
         response = self.client.chat.completions.create(
-            model=OPENROUTER_MODEL,
+            model=self.model,
             messages=[
                 {
                     "role": "system",
