@@ -1,5 +1,18 @@
 # Enterprise AI Security Investigation Assistant
 [![Mypy](https://github.com/philipzangara/Enterprise-AI-SOC-Assistant/actions/workflows/mypy.yml/badge.svg)](https://github.com/philipzangara/Enterprise-AI-SOC-Assistant/actions/workflows/mypy.yml)
+![CI](https://github.com/philipzangara/enterprise-ai-soc-assistant/actions/workflows/mypy.yml/badge.svg)
+
+## Recruiter Snapshot
+ 
+This project demonstrates:
+ 
+- Microsoft Sentinel alert ingestion and normalization
+- MITRE ATT&CK enrichment using the official ATT&CK framework
+- AI-assisted security alert investigation and triage
+- Structured AI outputs with Pydantic validation
+- Local (Qwen) and cloud (Claude/GPT/Gemini) model integration
+- LLM evaluation, prompt engineering, and hallucination reduction
+- Python unit testing (pytest), static analysis (mypy), and CI/CD automation
 
 ## Overview
 
