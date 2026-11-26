@@ -1,6 +1,9 @@
 # Enterprise AI Security Investigation Assistant
-[![Mypy](https://github.com/philipzangara/Enterprise-AI-SOC-Assistant/actions/workflows/mypy.yml/badge.svg)](https://github.com/philipzangara/Enterprise-AI-SOC-Assistant/actions/workflows/mypy.yml)
-![CI](https://github.com/philipzangara/enterprise-ai-soc-assistant/actions/workflows/mypy.yml/badge.svg)
+![CI](https://github.com/philipzangara/Enterprise-AI-SOC-Assistant/actions/workflows/mypy.yml/badge.svg)
+![Python](https://img.shields.io/badge/python-3.10+-blue.svg)
+![Mypy](https://img.shields.io/badge/mypy-passing-blue)
+![MITRE ATT&CK](https://img.shields.io/badge/MITRE-ATT%26CK-red)
+![LLM](https://img.shields.io/badge/LLM-Local%20%2B%20Cloud-green)
 
 ## Recruiter Snapshot
  
