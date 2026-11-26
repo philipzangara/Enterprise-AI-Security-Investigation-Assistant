@@ -1,4 +1,4 @@
-name: Mypy
+name: CI
 
 on:
   push:
@@ -25,4 +25,7 @@ jobs:
       - run: pip install mypy
 
       - run: mypy --explicit-package-bases .
+
+      - name: Run tests
+        run: python -m pytest -v
 
