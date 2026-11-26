@@ -6,3 +6,4 @@ class AlertAnalysis(BaseModel):
     conclusions: list[str]
     first_triage_action: str
     unknowns: list[str]
+    missing_information: list[str]

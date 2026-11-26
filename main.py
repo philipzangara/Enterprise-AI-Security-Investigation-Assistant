@@ -14,6 +14,7 @@ from src.services.alert_service import (
 from src.services.normalize_alerts import normalize_alerts
 from src.services.mitre_service import MitreService
 from src.llm.openrouter_provider import OpenRouterProvider
+from src.schemas.alert_analysis import AlertAnalysis
 
 test_alert = {
     "AlertName": "Test Alert",
@@ -122,15 +123,52 @@ mechanism unless explicitly stated.
 Explicitly state what cannot be determined from the alert.
 
 6. MIssing Information
+
+Return ONLY valid JSON.
+
+The JSON must exactly match this schema:
+
+{{
+  "summary": "string",
+  "evidence": [
+    "string"
+  ],
+  "conclusions": [
+    "string"
+  ],
+  "first_triage_action": "string",
+  "unknowns": [
+    "string"
+  ],
+  "missing_information": [
+    "string"
+  ]
+}}
+
+Rules:
+- Return JSON only.
+- Do not include markdown.
+- Do not use code fences.
+- Do not include explanations before or after the JSON.
+- Evidence must contain only observations explicitly present in the alert.
+- Conclusions must be supported by the supplied data.
+- Unknowns must contain items that cannot be determined from the alert.
+- Missing_information must contain data needed for further investigation.
 """
 
-    analysis = provider.chat(
+    response = provider.chat(
         system_prompt=SOC_ANALYST_SYSTEM_PROMPT,
         user_prompt=prompt
     )
 
+    analysis = AlertAnalysis.model_validate_json(response)
+
     print("\n=== ANALYSIS ===\n")
-    print(analysis)
+    print(
+    analysis.model_dump_json(
+        indent=2
+    )
+)
 
 def main() -> None:
 

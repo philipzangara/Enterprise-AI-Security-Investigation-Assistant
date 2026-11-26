@@ -53,9 +53,9 @@ def normalize_alert(alert: dict[str, Any]) -> Alert:
             elif entity_type == "ip":
                 ips.append(str(item["Address"])) 
             elif entity_type == "account":
-                accounts.append(
-                    str(item.get("AccountName", ""))
-                )   
+                account_name = item.get("AccountName")
+                if account_name is not None and account_name != "":
+                    accounts.append(str(account_name))
 
     return Alert(
         timestamp=alert_timestamp,

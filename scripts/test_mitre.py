@@ -1,5 +1,3 @@
-# test_mitre.py
-
 from src.services.mitre_service import MitreService
 
 mitre = MitreService()

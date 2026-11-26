@@ -1,35 +1,30 @@
-# Evaluation Example
+## Model Evaluation Results
 
-Alert:
-Compromised device (attack disruption)
+### Qwen2.5-Coder-14B-Instruct
 
-Observed Data:
-MITRE: T1110
+Strengths:
+- Fast
+- Free
+- Correctly identifies major alert themes
+- Good structured JSON compliance
 
-Expected:
-Brute Force
+Weaknesses:
+- More likely to over-infer
+- Often treats ATT&CK mappings as confirmed activity
+- Less careful with uncertainty
 
-Model Output:
-T1110 is related to execution of malicious code
+### Claude Opus 5.5
 
-Result:
-Incorrect MITRE interpretation
+Strengths:
+- Strong distinction between evidence and conclusions
+- Correctly handles uncertainty
+- Better security domain reasoning
+- Better ATT&CK interpretation
 
-Possible Fix:
-Provide MITRE descriptions through retrieval rather than
-relying on model memory.
+Weaknesses:
+- Higher cost
+- Slower response times
 
+### Conclusion
 
-Observation
-
-Alert Name:
-Kuromi Brute Force
-
-MITRE:
-T1078 Valid Accounts
-
-Issue:
-The rule name suggests brute force behavior,
-while the ATT&CK mapping represents valid account usage.
-
-This may require analyst review.
+Claude produced the highest quality security investigations, while Qwen provided acceptable low-cost analysis suitable for homelab and experimentation.
