@@ -1,4 +1,7 @@
 # Enterprise AI Security Investigation Assistant
+
+AI-assisted Microsoft Sentinel alert investigation using MITRE ATT&CK enrichment, structured LLM outputs, and model evaluation across local and cloud-hosted LLMs.
+
 ![CI](https://github.com/philipzangara/Enterprise-AI-SOC-Assistant/actions/workflows/mypy.yml/badge.svg)
 ![Python](https://img.shields.io/badge/python-3.10+-blue.svg)
 ![Mypy](https://img.shields.io/badge/mypy-passing-blue)
@@ -17,14 +20,48 @@ This project demonstrates:
 - LLM evaluation, prompt engineering, and hallucination reduction
 - Python unit testing (pytest), static analysis (mypy), and CI/CD automation
 
+## Results
+
+- Generates structured security investigations from Microsoft Sentinel alerts
+- Enriches alerts with MITRE ATT&CK context
+- Supports local and cloud-hosted LLMs
+- Validates AI output using Pydantic schemas
+- Evaluated across Qwen2.5-Coder-14B, GPT-5, Claude Sonnet 5.5, and Claude Opus 5.5
+- Includes unit testing, static analysis, and CI automation
+
+![Analysis Screenshot](docs/images/analysis-sample.png)
+
 ## Overview
 
-Enterprise AI Security Investigation Assistant is a local AI-powered application designed to assist security analysts with alert triage, incident investigation, detection analysis, and MITRE ATT&CK enrichment.
+Enterprise AI Security Investigation Assistant is a local AI-powered application designed to assist security analysts with alert triage, detection analysis, and MITRE ATT&CK enrichment.
 
-The project integrates Microsoft Sentinel security data, Microsoft Defender XDR alerts, retrieval-augmented generation (RAG), and local large language models (LLMs) to provide explainable, analyst-focused summaries and recommendations.
+The project integrates Microsoft Sentinel security data and local large language models (LLMs) to provide explainable, analyst-focused summaries and recommendations.
 
 The primary goal is to reduce the time required to understand security alerts while maintaining analyst oversight and preserving security boundaries through a read-only architecture.
 
+---
+
+## Example Investigation Output
+
+```json
+{
+  "summary": "Medium-severity alert mapped to T1110 Brute Force on host corp-psw-27.",
+  "evidence": [
+    "MITRE T1110 Brute Force",
+    "Host: corp-psw-27",
+    "Severity: Medium"
+  ],
+  "conclusions": [
+    "Potential brute-force activity detected",
+    "Associated with host corp-psw-27"
+  ],
+  "first_triage_action": "Review authentication logs for failed logins.",
+  "unknowns": [
+    "Whether attempts succeeded",
+    "Source IP addresses"
+  ]
+}
+```
 ---
 
 ## Problem Statement
@@ -34,7 +71,6 @@ Security analysts frequently spend time manually:
 - Reviewing alerts and incidents
 - Understanding detection logic
 - Mapping activity to MITRE ATT&CK techniques
-- Interpreting KQL detection queries
 - Correlating information across multiple security platforms
 
 This project provides an AI-assisted workflow that transforms raw security telemetry into understandable investigation summaries while maintaining transparency and human decision-making.
@@ -44,8 +80,6 @@ This project provides an AI-assisted workflow that transforms raw security telem
 ## Objectives
 
 - Explain security alerts in plain language
-- Summarize incidents and affected assets
-- Interpret detection logic and KQL analytics rules
 - Provide MITRE ATT&CK context and enrichment
 - Demonstrate secure integration of enterprise security data with AI systems
 - Evaluate local LLM performance for security operations use cases
@@ -54,64 +88,47 @@ This project provides an AI-assisted workflow that transforms raw security telem
 
 ## Core Features
 
-### Alert Explanation
+### Structured AI Investigations
 
-Convert raw Sentinel and Defender alerts into analyst-friendly summaries.
+Generates validated security investigations containing:
 
-Example:
+- Summary
+- Evidence
+- Conclusions
+- First Triage Action
+- Unknowns
+- Missing Information
 
-```text
-What happened?
-Who was affected?
-What MITRE techniques apply?
-What actions should be taken?
-```
+All outputs are validated using Pydantic schemas before presentation.
 
----
+### Microsoft Sentinel Alert Ingestion
 
-### Incident Summarization
+Retrieves alert data from Microsoft Sentinel using the Azure Monitor Query SDK.
 
-Generate consolidated summaries from Microsoft Sentinel incidents.
+### Alert Normalization
 
-Example:
+Converts raw Sentinel alert data into a normalized schema, including:
 
-```text
-Incident Overview
-Affected Hosts
-Severity
-MITRE Tactics
-Recommended Next Steps
-```
-
----
-
-### Detection Rule Analysis
-
-Explain why an alert triggered and describe the detection logic in understandable language.
-
-Example:
-
-```text
-Detection Purpose
-Trigger Conditions
-Observed Evidence
-Potential Risk
-```
-
----
+- Hosts
+- Accounts
+- IP Addresses
+- ATT&CK Techniques
+- Alert Metadata
 
 ### MITRE ATT&CK Enrichment
 
-Provide context for ATT&CK techniques observed in alerts and incidents.
+Enriches ATT&CK technique IDs with:
+
+- Technique Name
+- ATT&CK Tactics
+- Security Context
 
 Example:
 
 ```text
-T1110.001
-Password Guessing
-
-T1059.001
-PowerShell
+T1110
+Brute Force
+Credential Access
 ```
 
 ---
@@ -122,19 +139,22 @@ PowerShell
 Microsoft Sentinel
         │
         ▼
- Alert / Incident Retrieval
+ Alert Retrieval
         │
         ▼
- Data Normalization Layer
+ Alert Normalization
         │
         ▼
- Retrieval Layer (MITRE Knowledge Base)
+ MITRE ATT&CK Enrichment
         │
         ▼
- Local LLM
+ LLM Analysis
         │
         ▼
- Analyst Summary & Recommendations
+ Pydantic Validation
+        │
+        ▼
+ Structured Investigation Output
 ```
 
 ---
@@ -143,19 +163,20 @@ Microsoft Sentinel
 
 ### AI
 
-- Local LLM (Qwen, Llama, or equivalent)
-- Retrieval-Augmented Generation (RAG)
-- LlamaIndex
+- Qwen2.5-Coder-14B-Instruct (Local)
+- Claude Sonnet 5.5
+- Claude Opus 5.5
+- GPT-5
+- Structured outputs using Pydantic
+- OpenRouter integration
 
 ### Backend
 
 - Python
-- FastAPI (planned)
 
 ### Data Sources
 
 - Microsoft Sentinel
-- Microsoft Defender XDR
 - MITRE ATT&CK Framework
 
 ### Security
@@ -170,10 +191,12 @@ Microsoft Sentinel
 
 Version 1 focuses on:
 
-- Alert explanation
-- Incident summarization
-- Detection explanation
+- Alert ingestion
+- Alert normalization
 - MITRE ATT&CK enrichment
+- AI-generated security investigations
+- Structured JSON outputs
+- Multi-model evaluation
 
 The following capabilities are intentionally out-of-scope:
 
@@ -197,13 +220,25 @@ The system follows several design principles:
 
 ---
 
+## Model Evaluation 
+
+| Model | Cost (5 Alerts) | Notes | 
+|---------|---------:|---------| 
+| Qwen2.5-Coder-14B | $0.00 | Best free/local option | 
+| Claude Sonnet 5.5 | $0.03 | Best overall value | 
+| Claude Opus 5.5 | $0.07 | Highest-quality investigations | 
+| GPT-5 | $0.10 | Strong structured output | 
+
+For detailed findings, including cost, accuracy, hallucination resistance,
+and ATT&CK interpretation performance, see:
+
+`docs/model-evaluation.md`
+
 ## Learning Goals
 
 This project is intended to demonstrate practical experience with:
 
 - Enterprise AI application development
-- AI agents and orchestration
-- Retrieval-Augmented Generation
 - Local LLM deployment
 - Security-focused AI workflows
 - Microsoft security platforms
@@ -213,16 +248,20 @@ This project is intended to demonstrate practical experience with:
 
 ## Project Status
 
-🚧 Active Development
+Version 1 Complete
 
-Current milestone:
+Implemented Features
 
-- [ ] Build data extraction pipeline
-- [ ] Normalize Sentinel alerts
-- [ ] Generate AI alert summaries
-- [ ] Implement MITRE enrichment
-- [ ] Build detection explanation engine
-- [ ] Add evaluation framework
+- [x] Sentinel alert ingestion
+- [x] Alert normalization
+- [x] MITRE ATT&CK enrichment
+- [x] Structured Pydantic outputs
+- [x] Local LLM support
+- [x] OpenRouter integration
+- [x] Unit testing with pytest
+- [x] Static type checking with mypy
+- [x] CI validation with GitHub Actions
+- [x] Multi-model evaluation framework
 
 ---
 
