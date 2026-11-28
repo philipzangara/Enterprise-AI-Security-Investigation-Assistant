@@ -1,0 +1,156 @@
+from pydantic import ValidationError
+
+from src.soc_prompts import SOC_ANALYST_SYSTEM_PROMPT
+from src.schemas.alert import Alert
+from src.schemas.alert_analysis import AlertAnalysis
+from src.services.mitre_service import MitreService
+from src.llm.provider import LLMProvider
+
+
+class AlertAnalysisService:
+
+    def __init__(
+        self,
+        mitre: MitreService,
+        provider: LLMProvider
+    ) -> None:
+
+        self.mitre = mitre
+        self.provider = provider
+
+    def analyze(
+        self,
+        alert: Alert
+    ) -> AlertAnalysis | None:
+
+        techniques: list = []
+
+        if alert.techniques:
+
+            for item in alert.techniques:
+
+                techniques.append(
+                    self.mitre.lookup(str(item))
+                )
+
+            mitre_context = "\n\n".join(
+                f"""ID: {t.id}
+Name: {t.name}
+Tactics: {", ".join(t.tactics)}"""
+                for t in techniques
+            )
+
+        else:
+
+            mitre_context = ""
+
+        prompt = f"""
+Analyze this security alert:
+
+Alert Name: {alert.alert_name}
+
+Severity: {alert.severity}
+
+Status: {alert.status}
+
+Provider: {alert.provider}
+
+Description: {alert.description}
+
+MITRE Technique Information:
+
+{mitre_context}
+
+Accounts:
+
+{", ".join(alert.accounts)}
+
+Hosts:
+
+{", ".join(alert.hosts)}
+
+IPs:
+
+{", ".join(alert.ips)}
+
+Provide:
+
+1. Summary
+
+2. Observed Evidence
+
+Only use information present in the alert.
+
+3. Conclusions
+
+Only make conclusions directly supported
+by the supplied alert data.
+
+Do not infer the initial compromise
+mechanism unless explicitly stated.
+
+4. Recommended First Triage Action
+
+5. Unknowns
+
+Explicitly state what cannot be determined from the alert.
+
+6. Missing Information
+
+Return ONLY valid JSON.
+
+The JSON must exactly match this schema:
+
+{{
+  "summary": "string",
+  "evidence": [
+    "string"
+  ],
+  "conclusions": [
+    "string"
+  ],
+  "first_triage_action": "string",
+  "unknowns": [
+    "string"
+  ],
+  "missing_information": [
+    "string"
+  ]
+}}
+
+Rules:
+- Return JSON only.
+- Do not include markdown.
+- Do not use code fences.
+- Do not include explanations before or after the JSON.
+- Evidence must contain only observations explicitly present in the alert.
+- Conclusions must be supported by the supplied data.
+- Unknowns must contain items that cannot be determined from the alert.
+- Missing_information must contain data needed for further investigation.
+- Maximum 3 evidence items
+- Maximum 3 conclusions
+- Maximum 3 unknowns
+- Maximum 3 missing_information items
+- Keep each item under 100 characters
+"""
+
+        response = self.provider.chat(
+            system_prompt=SOC_ANALYST_SYSTEM_PROMPT,
+            user_prompt=prompt
+        )
+
+        try:
+
+            return AlertAnalysis.model_validate_json(
+                response
+            )
+
+        except ValidationError:
+
+            print(
+                "Invalid JSON returned by model"
+            )
+
+            print(response)
+
+            return None
