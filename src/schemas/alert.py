@@ -1,3 +1,7 @@
+"""
+Normalized Sentinel alert representation.
+"""
+
 from datetime import datetime
 from dataclasses import dataclass
 

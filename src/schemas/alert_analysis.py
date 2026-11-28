@@ -1,3 +1,8 @@
+"""
+Structured investigation schema returned by the LLM.
+Validated using Pydantic before downstream use.
+"""
+
 from pydantic import BaseModel
 
 class AlertAnalysis(BaseModel):

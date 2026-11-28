@@ -1,6 +1,8 @@
-import json
-from pathlib import Path
+"""
+Provides MITRE ATT&CK lookups using the local ATT&CK dataset.
+"""
 
+import json
 
 from src.schemas.technique import Technique
 
@@ -34,6 +36,9 @@ class MitreService:
         self,
         technique_id: str
     ) -> Technique | None:
+        """
+        Return ATT&CK technique information by technique ID.
+        """
 
         return self.techniques.get(
             technique_id

@@ -1,3 +1,18 @@
+"""
+Entry point for the Enterprise AI SOC Assistant.
+
+Workflow:
+    Sentinel Alerts
+        ↓
+    Normalize Alerts
+        ↓
+    MITRE Enrichment
+        ↓
+    LLM Analysis
+        ↓
+    Pydantic Validation
+"""
+
 import argparse
 
 from src.config import WORKSPACE_ID

@@ -1,9 +1,20 @@
+"""
+Normalize Sentinel alert records into a consistent Alert schema.
+
+Sentinel alert fields and entities may be missing, malformed,
+or returned as JSON strings, so normalization is required
+before enrichment and analysis.
+"""
+
 from datetime import datetime
 from typing import Any
 import json
 from src.schemas.alert import Alert
 
 def normalize_alert(alert: dict[str, Any]) -> Alert:
+    """
+    Convert a raw Sentinel alert into a normalized Alert object.
+    """
 
     timestamp = alert.get("TimeGenerated")
 
@@ -22,6 +33,7 @@ def normalize_alert(alert: dict[str, Any]) -> Alert:
     ips: list[str] = []
     alert_link = str(alert.get("AlertLink", ""))  
 
+    # Sentinel may return ATT&CK techniques as a JSON string.
     if (alert.get("Techniques")):
         raw_techniques = alert.get("Techniques")
 
@@ -33,6 +45,8 @@ def normalize_alert(alert: dict[str, Any]) -> Alert:
 
     raw_entities = alert.get("Entities")
 
+    # Entity collections arrive as JSON strings and must be parsed
+    # before extracting hosts, accounts, and IP addresses.
     if isinstance(raw_entities, str) and raw_entities.strip():
 
         try:
@@ -42,6 +56,8 @@ def normalize_alert(alert: dict[str, Any]) -> Alert:
                 f"Invalid Entities JSON: "
                 f"{repr(raw_entities)}"
             )
+
+        # Normalize mixed Sentinel entity types into simple lists.
         for item in entities:
             entity_type = str(
                 item.get("Type", "")
@@ -72,5 +88,8 @@ def normalize_alert(alert: dict[str, Any]) -> Alert:
     )
 
 
-def normalize_alerts(alerts):
+def normalize_alerts(alerts: list[dict[str, Any]]) -> list:
+    """
+    Normalize a collection of Sentinel alerts.
+    """
     return [normalize_alert(alert) for alert in alerts]

@@ -8,6 +8,10 @@ from src.llm.provider import LLMProvider
 
 
 class AlertAnalysisService:
+    """
+    Generates structured security investigations from
+    Sentinel alerts using MITRE enrichment and LLM analysis.
+    """   
 
     def __init__(
         self,
@@ -22,6 +26,12 @@ class AlertAnalysisService:
         self,
         alert: Alert
     ) -> AlertAnalysis | None:
+        """
+        Analyze a normalized alert and return a validated
+        AlertAnalysis object.
+
+        Returns None if the model produces invalid JSON.
+        """
 
         techniques: list = []
 
