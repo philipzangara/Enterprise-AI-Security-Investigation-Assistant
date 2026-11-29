@@ -187,6 +187,80 @@ Microsoft Sentinel
 
 ---
 
+## Configuration
+
+### Install Dependencies
+
+```powershell
+python -m pip install -r requirements.txt
+```
+
+Authentication uses Azure DefaultAzureCredential and requires an authenticated Azure identity with permission to query the target Log Analytics workspace.
+
+Login with to your Azure Log Analystics Workspace
+```powershell
+az login
+```
+
+Copy `.env.example` to `.env` and configure the required values.
+
+### Example `.env`
+
+```env
+# LLM Provider
+
+MODEL_PROVIDER=local
+
+# Local Model
+
+LOCAL_BASE_URL=http://127.0.0.1:9931/v1
+LOCAL_MODEL=qwen2.5-coder-14b
+
+# OpenRouter
+
+OPENROUTER_API_KEY=YOUR_API_KEY
+OPENROUTER_MODEL=anthropic/claude-opus-5.5
+
+# LLM Settings
+
+TEMPERATURE=0
+MAX_TOKENS=3000
+
+# Azure / Sentinel
+
+WORKSPACE_ID=YOUR_WORKSPACE_ID
+ALERT_LIMIT=5
+```
+---
+
+## Usage
+
+Run with a local model:
+
+```powershell
+python main.py
+```
+
+Run with OpenRouter:
+
+```powershell
+python main.py --openrouter --model anthropic/claude-sonnet-5.5
+```
+
+Export JSON:
+
+```powershell
+python main.py --json
+```
+
+Save JSON output:
+
+```powershell
+python main.py --json > investigations.json
+```
+
+---
+
 ## Current Scope
 
 Version 1 focuses on:
