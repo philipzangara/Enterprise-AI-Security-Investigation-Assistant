@@ -41,7 +41,7 @@ The primary goal is to reduce the time required to understand security alerts wh
 
 ---
 
-## Example Investigation Output
+## Example Investigation JSON Output
 
 ```json
 {
