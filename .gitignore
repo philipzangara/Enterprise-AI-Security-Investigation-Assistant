@@ -1,5 +1,8 @@
-src/__pycache__/
-src/.mypy_cache/
+__pycache__/
+.pytest_cache/
+.mypy_cache/
+coverage.xml
+htmlcov/
 *.pyc
 .env
 .venv
