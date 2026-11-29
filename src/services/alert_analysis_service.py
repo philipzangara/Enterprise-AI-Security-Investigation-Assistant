@@ -55,6 +55,57 @@ Tactics: {", ".join(t.tactics)}"""
 
             mitre_context = ""
 
+        # replace sensitive information with tokens before sending it to the LLM
+        replacements: dict[str, str] = {}
+
+        for index, host in enumerate(
+            alert.hosts,
+            start=1
+            ):
+            replacements[host] = (
+                f"HOST_{index:03d}"
+            )
+
+        for index, account in enumerate(
+            alert.accounts,
+            start=1
+            ):
+            replacements[account] = (
+                f"USER_{index:03d}"
+            )
+
+        for index, ip in enumerate(
+            alert.ips,
+            start=1
+            ):
+            replacements[ip] = (
+                f"IP_{index:03d}"
+            )
+
+        hosts = [
+            replacements.get(
+                host,
+                host
+            )
+            for host in alert.hosts
+            ]
+
+        accounts = [
+            replacements.get(
+                account,
+                account
+            )
+            for account in alert.accounts
+            ]
+
+        ips = [
+            replacements.get(
+                ip,
+                ip
+            )
+            for ip in alert.ips
+            ]
+
         prompt = f"""
 Analyze this security alert:
 
@@ -74,15 +125,15 @@ MITRE Technique Information:
 
 Accounts:
 
-{", ".join(alert.accounts)}
+{", ".join(accounts)}
 
 Hosts:
 
-{", ".join(alert.hosts)}
+{", ".join(hosts)}
 
 IPs:
 
-{", ".join(alert.ips)}
+{", ".join(ips)}
 
 Provide:
 
@@ -148,6 +199,13 @@ Rules:
         response = self.provider.chat(
             system_prompt=SOC_ANALYST_SYSTEM_PROMPT,
             user_prompt=prompt
+        )
+
+        # change the tokens back to the original hostnames, accounts, and IPs
+        for original, token in replacements.items():
+            response = response.replace(
+            token,
+            original
         )
 
         try:
