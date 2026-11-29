@@ -36,18 +36,19 @@ class AlertAnalysisService:
         techniques: list = []
 
         if alert.techniques:
-
             for item in alert.techniques:
-
-                techniques.append(
-                    self.mitre.lookup(str(item))
-                )
+                # Prevent None values from being added when a technique ID
+                # cannot be resolved in the local ATT&CK dataset.
+                technique = self.mitre.lookup(str(item))
+                if technique:
+                    techniques.append(technique)                
 
             mitre_context = "\n\n".join(
                 f"""ID: {t.id}
 Name: {t.name}
 Tactics: {", ".join(t.tactics)}"""
                 for t in techniques
+                if t is not None
             )
 
         else:

@@ -9,3 +9,4 @@ class LLMProvider(ABC):
         user_prompt: str
     ) -> str:
         pass
+    

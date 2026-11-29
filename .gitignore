@@ -3,10 +3,9 @@ src/.mypy_cache/
 *.pyc
 .env
 .venv
-src/.mypy_cache/
 .vscode/
 .continue/
 mypy.ini
-*.bak
 NOTES.md
+output/
 

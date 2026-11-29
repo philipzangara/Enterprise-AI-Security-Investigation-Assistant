@@ -12,12 +12,13 @@ from src.llm.provider import LLMProvider
 
 class LocalProvider(LLMProvider):
 
-    def __init__(self):
+    def __init__(self) -> None:
+    
         self.client = OpenAI(
             base_url=LOCAL_BASE_URL,
             api_key="not-needed"
-        )
-
+        )  
+        
     def chat(
         self,
         system_prompt: str,
@@ -42,3 +43,4 @@ class LocalProvider(LLMProvider):
         content = response.choices[0].message.content
 
         return str(content or "")
+    
