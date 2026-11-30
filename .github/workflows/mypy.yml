@@ -7,6 +7,12 @@ on:
 
   pull_request:
 
+env:
+  LOCAL_BASE_URL: http://127.0.0.1:9931/v1
+  LOCAL_MODEL: test-model
+  WORKSPACE_ID: test
+  ALERT_LIMIT: 5
+
 jobs:
   mypy:
     runs-on: ubuntu-latest
