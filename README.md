@@ -252,6 +252,7 @@ Run with built-in sample alerts (no Azure workspace required):
 
 ```powershell
 python main.py --sample
+```
 
 Run with a local model:
 
