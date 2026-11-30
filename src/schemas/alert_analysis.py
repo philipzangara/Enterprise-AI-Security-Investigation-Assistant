@@ -2,13 +2,17 @@
 Structured investigation schema returned by the LLM.
 Validated using Pydantic before downstream use.
 """
+from typing import Annotated
+from pydantic import BaseModel, Field
 
-from pydantic import BaseModel
+ShortString = Annotated[str, Field(min_length=1, max_length=100)]
+BoundedStringList = Annotated[list[ShortString], Field(max_length=3)]
+
 
 class AlertAnalysis(BaseModel):
-    summary: str
-    evidence: list[str]
-    conclusions: list[str]
-    first_triage_action: str
-    unknowns: list[str]
-    missing_information: list[str]
+    summary: Annotated[str, Field(min_length=1, max_length=500)]
+    evidence: BoundedStringList
+    conclusions: BoundedStringList
+    first_triage_action: Annotated[str, Field(min_length=1, max_length=300)]
+    unknowns: BoundedStringList
+    missing_information: BoundedStringList

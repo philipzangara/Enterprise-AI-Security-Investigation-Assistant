@@ -19,8 +19,8 @@ Models were evaluated using identical:
 |---------|---------:|---------:|---------:|---------:|---------:|
 | Qwen2.5-Coder-14B | $0.00 | 6.5/10 | 6/10 | ✅ | 7/10 |
 | GPT-5 | $0.10 | 8.5/10 | 8/10 | ✅* | 8/10 |
-| Claude Sonnet 5.5 | $0.03 | 9/10 | 9/10 | ✅ | **10/10** |
-| Claude Opus 5.5 | $0.07 | 9.5/10 | 9.5/10 | ✅ | 9/10 |
+| Claude Sonnet 5.5 | $0.03 | 9/10 | 9/10 | ✅ | 9.5/10 |
+| Claude Opus 5.5 | $0.07 | 9.5/10 | 9.5/10 | ✅ | 9.5/10 |
 
 *GPT-5 initially produced truncated JSON until output constraints were added.
 
@@ -32,34 +32,21 @@ Models were evaluated using identical:
 
 ### Benefits
 
-- Completely free
-- Runs locally
-- Good JSON compliance
+- Zero API cost and runs locally
 - Fast response times
-- Excellent for homelab and private deployments
+- Reliable JSON formatting once constrained
+- Strong fit for homelab, air-gapped, or private deployments
 
 ### Drawbacks
 
-- More likely to over-infer
-- Often treats ATT&CK mappings as evidence
-- Less effective at expressing uncertainty
+- Higher tendency to over-infer from limited telemetry
+- Frequently treats MITRE ATT&CK mappings as confirmed activity
+- Less consistent at stating uncertainty when evidence is incomplete
 
 ### Example
-
-Alert:
-
-```text
-MITRE T1110
-```
-
-Output:
-
-```text
-Brute force attack detected on MySQL server.
-```
-
-The alert did not actually confirm an attack occurred.
-
+- **Alert:** `MITRE T1110`
+- **Model Output:** `"Brute force attack detected on MySQL server."`
+- **Assessment:** The alert alone does not confirm a successful attack or compromise.
 ---
 
 ## GPT-5
@@ -67,25 +54,19 @@ The alert did not actually confirm an attack occurred.
 ### Benefits
 
 - Strong structured output generation
-- Good triage recommendations
-- Concise and easy-to-read findings
-- Better uncertainty handling than local models
+- Clear, concise triage recommendations
+- Better uncertainty handling than local baseline models
 
 ### Drawbacks
 
-- Highest cost in testing
-- Initially produced truncated JSON
-- Slightly more assertive than Claude when evidence is limited
+- Highest cost in this evaluation batch
+- Initially produced truncated JSON before output constraints were tightened
+- Slightly more assertive than Claude when evidence is ambiguous
 
 ### Example
 
-Output:
-
-```text
-Potential brute-force activity detected.
-```
-
-Better than Qwen, but still more confident than the available evidence supports.
+- **Model Output:** `"Potential brute-force activity detected."`
+- **Assessment:** More cautious than Qwen, though still slightly more certain than the underlying alert evidence supports.
 
 ---
 
@@ -93,23 +74,18 @@ Better than Qwen, but still more confident than the available evidence supports.
 
 ### Benefits
 
-- Best cost-to-quality ratio
-- Strong ATT&CK interpretation
-- Excellent handling of uncertainty
-- Consistent JSON generation
-- High-quality investigation guidance
+- Best overall value (strong reasoning at lower cost than Opus)
+- Accurate MITRE ATT&CK technique and tactic interpretation
+- Well-calibrated handling of unknowns and ambiguity
+- Consistent structured JSON output
 
 ### Drawbacks
 
-- Slightly less detailed than Opus
+- Slightly less granular investigation detail than Claude Opus 5.5
 
 ### Example
 
-Output:
-
-```text
-Alert data alone does not confirm a successful login or compromise.
-```
+- **Model Output:** `"Alert data alone does not confirm a successful login or compromise."`
 
 ---
 
@@ -117,23 +93,17 @@ Alert data alone does not confirm a successful login or compromise.
 
 ### Benefits
 
-- Highest-quality investigations
-- Best security reasoning
-- Best ATT&CK interpretation
-- Most analyst-like output
+- Highest overall investigation quality and security reasoning
+- Strongest nuance in ATT&CK context and analyst-style explanations
 
 ### Drawbacks
 
-- Higher cost than Sonnet
-- More verbose output
+- Higher token cost than Sonnet
+- More verbose responses
 
 ### Example
 
-Output:
-
-```text
-EICAR is a standard antivirus test file, so this likely reflects AV testing.
-```
+- **Model Output:** `"EICAR is a standard antivirus test file, so this likely reflects AV testing."`
 
 ---
 
@@ -151,22 +121,23 @@ class AlertAnalysis(BaseModel):
     missing_information: list[str]
 ```
 
-Lessons learned:
+Key Takeaways:
 
-- Pydantic validation immediately exposed malformed outputs.
-- GPT-5 required output constraints to prevent truncated JSON.
-- Structured outputs significantly improved reliability compared to free-form responses.
+- Pydantic validation immediately caught malformed or incomplete fields before downstream use.
+- Enforcing explicit output constraints resolved truncated JSON responses in GPT-5.
+- Structured outputs significantly improved reliability.
+- Requiring *unknowns* and *missing_information* encouraged analysts to verify log evidence rather than rely on model assumptions.
 
 ---
 
 # Cost Efficiency
 
-| Model | Cost | Recommendation |
+| Model | Cost (5 Alerts) | Best Fit |
 |---------|---------:|---------|
-| Qwen2.5-Coder-14B | $0.00 | Best free/local option |
-| GPT-5 | $0.10 | Good quality, highest cost |
-| Claude Sonnet 5.5 | $0.03 | Best overall value |
-| Claude Opus 5.5 | $0.07 | Highest quality |
+| Qwen2.5-Coder-14B | $0.00 | Local, private, or zero-egress environments |
+| GPT-5 | $0.10 | High-clarity structured summaries where cost is secondary |
+| Claude Sonnet 5.5 | $0.03 | Best balance of cost, speed, and investigation quality |
+| Claude Opus 5.5 | $0.07 | Deepest reasoning on high-priority or complex alerts |
 
 ---
 
@@ -176,22 +147,16 @@ Lessons learned:
 
 **Claude Sonnet 5.5**
 
-Delivered nearly Opus-level security reasoning at less than half the cost and produced the best balance of:
-
-- Accuracy
-- Cost
-- ATT&CK interpretation
-- Hallucination resistance
-- Structured output quality
+Delivers near-Opus security reasoning and calibrated uncertainty at less than half the cost of Opus.
 
 ### Best Quality
 
-*Claude Opus 5.5**
+**Claude Opus 5.5**
 
-Produced the strongest analyst-style investigations and the most accurate interpretation of security alerts.
+Produces the most thorough analyst-style reasoning and nuanced alert interpretation.
 
 ### Best Local Model
 
 **Qwen2.5-Coder-14B**
 
-Provided acceptable security investigations at zero token cost and remains an excellent option for privacy-focused local deployments.
+Provides practical baseline triage at zero token cost for local and privacy-sensitive setups.

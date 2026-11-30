@@ -1,0 +1,24 @@
+[
+  {
+    "TimeGenerated": "2026-11-29T14:30:00Z",
+    "AlertName": "Multiple Failed Sign-Ins Followed by Success",
+    "AlertSeverity": "Medium",
+    "Status": "New",
+    "ProviderName": "Microsoft Sentinel",
+    "AlertLink": "https://portal.azure.com/#blade/Microsoft_OperationsManagementSuite_Workspace/AlertExample1",
+    "Description": "Multiple failed authentication attempts observed on host workstation-04 for account jdoe from external IP 198.51.100.24 prior to a successful sign-in.",
+    "Techniques": "[\"T1110\"]",
+    "Entities": "[{\"Type\": \"host\", \"HostName\": \"workstation-04\"}, {\"Type\": \"account\", \"Name\": \"jdoe\"}, {\"Type\": \"ip\", \"Address\": \"198.51.100.24\"}]"
+  },
+  {
+    "TimeGenerated": "2026-11-29T15:05:00Z",
+    "AlertName": "Encoded PowerShell Execution Detected",
+    "AlertSeverity": "High",
+    "Status": "New",
+    "ProviderName": "Microsoft Sentinel",
+    "AlertLink": "https://portal.azure.com/#blade/Microsoft_OperationsManagementSuite_Workspace/AlertExample2",
+    "Description": "PowerShell launched with an encoded command argument on app-srv-02 under service account svc_backup.",
+    "Techniques": "[\"T1059.001\"]",
+    "Entities": "[{\"Type\": \"host\", \"HostName\": \"app-srv-02\"}, {\"Type\": \"account\", \"Name\": \"svc_backup\"}, {\"Type\": \"ip\", \"Address\": \"10.10.4.18\"}]"
+  }
+]

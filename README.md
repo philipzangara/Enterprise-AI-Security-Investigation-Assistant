@@ -16,18 +16,20 @@ This project demonstrates:
 - MITRE ATT&CK enrichment using the official ATT&CK framework
 - AI-assisted security alert investigation and triage
 - Structured AI outputs with Pydantic validation
+- Prompt injection defense-in-depth (untrusted telemetry isolation, identifier tokenization, and regression testing)
 - Local (Qwen) and cloud (Claude/GPT/Gemini) model integration
 - LLM evaluation, prompt engineering, and hallucination reduction
 - Python unit testing (pytest), static analysis (mypy), and CI/CD automation
 
-## Results
+## Key Outcomes
 
-- Generates structured security investigations from Microsoft Sentinel alerts
-- Enriches alerts with MITRE ATT&CK context
-- Supports local and cloud-hosted LLMs
-- Validates AI output using Pydantic schemas
-- Evaluated across Qwen2.5-Coder-14B, GPT-5, Claude Sonnet 5.5, and Claude Opus 5.5
-- Includes unit testing, static analysis, and CI automation
+- Evaluated 4 LLMs (Qwen2.5-Coder-14B, GPT-5, Claude Sonnet 5.5, Claude Opus 5.5) against identical Sentinel alert datasets
+- Reduced invalid model outputs through Pydantic schema validation and prompt constraints
+- Achieved consistent structured JSON generation across all tested models after prompt tuning
+- Compared investigation quality, ATT&CK interpretation, and hallucination resistance across local and cloud-hosted models
+- Demonstrated cloud inference costs ranging from approximately $0.03-$0.10 per 5 investigated alerts
+- Implemented host, account, and IP tokenization to reduce identifier exposure during LLM processing
+- Built a repeatable evaluation workflow using pytest, mypy, and GitHub Actions CI
 
 ![Analysis Screenshot](docs/images/analysis-sample.png)
 
@@ -45,22 +47,33 @@ The primary goal is to reduce the time required to understand security alerts wh
 
 ```json
 {
-  "summary": "Medium-severity alert mapped to T1110 Brute Force on host corp-psw-27.",
-  "evidence": [
-    "MITRE T1110 Brute Force",
-    "Host: corp-psw-27",
-    "Severity: Medium"
-  ],
-  "conclusions": [
-    "Potential brute-force activity detected",
-    "Associated with host corp-psw-27"
-  ],
-  "first_triage_action": "Review authentication logs for failed logins.",
-  "unknowns": [
-    "Whether attempts succeeded",
-    "Source IP addresses"
-  ]
-}
+    "alert_name": "Successful logon to the VM",
+    "hosts": [],
+    "ips": [
+      "Token_IP_001"
+    ],
+    "accounts": [],
+    "techniques": [],
+    "analysis": {
+      "summary": "Successful logon detected on Token_HOSTNAME_001 VM.",
+      "evidence": [
+        "Successful logon to the Token_HOSTNAME_001 virtual machine.",
+        "Token_IP_001 is associated with the logon."
+      ],
+      "conclusions": [
+        "A user has successfully logged into the Token_HOSTNAME_001 VM.",
+        "The logon was successful, but the user identity is unknown."
+      ],
+      "first_triage_action": "Investigate the logon event for the user identity and assess the potential impact.",
+      "unknowns": [
+        "The identity of the user who logged on is unknown."
+      ],
+      "missing_information": [
+        "User account information.",
+        "Time of logon.",
+        "Logon method used."
+      ]
+    }
 ```
 ---
 
@@ -183,7 +196,7 @@ Microsoft Sentinel
 
 - Read-only data access
 - Source-grounded responses
-- Human-in-the-loop decision making
+- Human-in-the-loop decision-making
 
 ---
 
@@ -197,7 +210,7 @@ python -m pip install -r requirements.txt
 
 Authentication uses Azure DefaultAzureCredential and requires an authenticated Azure identity with permission to query the target Log Analytics workspace.
 
-Login with to your Azure Log Analystics Workspace
+Log in to your Azure Log Analytics Workspace
 ```powershell
 az login
 ```
@@ -234,6 +247,11 @@ ALERT_LIMIT=5
 ---
 
 ## Usage
+
+Run with built-in sample alerts (no Azure workspace required):
+
+```powershell
+python main.py --sample
 
 Run with a local model:
 
@@ -284,13 +302,13 @@ The following capabilities are intentionally out-of-scope:
 
 ## Security Considerations
 
-The system follows several design principles:
+Because security alerts often contain attacker-controlled strings (usernames, hostnames, process arguments, and descriptions), the application applies layered prompt-injection and data-protection guardrails:
 
-- Read-only access to security data
-- No autonomous remediation actions
-- Analyst review required for all decisions
-- Retrieval-grounded responses where possible
-- Least privilege access model
+- **Untrusted Telemetry Isolation:** Alert fields are serialized as structured JSON inside `<UNTRUSTED_ALERT_TELEMETRY>` boundaries, with system-level instructions directing the model to treat all telemetry strictly as data rather than executable commands.
+- **Identifier Tokenization & Safe Restoration:** Sensitive environment identifiers (hosts, accounts, and IP addresses) are replaced with placeholder tokens (`HOST_001`, `USER_001`, `IP_001`) prior to LLM inference and safely JSON-escaped when restored after response generation.
+- **Bounded Schema Enforcement:** All LLM responses must pass `Pydantic` validation (`AlertAnalysis`) with strict list-size and character-length limits, rejecting malformed or injected outputs before downstream use.
+- **Automated Prompt-Injection Regression Tests:** Includes `pytest` test cases verifying telemetry boundary wrapping, special-character escaping during token restoration, and safe fallback handling when adversarial inputs trigger non-JSON output.
+- **Read-Only & Human-in-the-Loop Architecture:** Queries Microsoft Sentinel via least-privilege, read-only permissions with zero automated containment, alert closure, or incident modification.
 
 ---
 
@@ -336,6 +354,7 @@ Implemented Features
 - [x] Static type checking with mypy
 - [x] CI validation with GitHub Actions
 - [x] Multi-model evaluation framework
+- [x] Prompt injection guardrails and regression tests
 
 ---
 
